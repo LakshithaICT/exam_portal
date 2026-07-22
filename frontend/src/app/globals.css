@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-cyber-blue: var(--info);
+  --color-cyber-red: var(--danger);
+  --color-cyber-purple: var(--accent);
+  --color-cyber-warning: var(--warning);
+  --color-cyber-dark: var(--bg-base);
+  --color-cyber-darker: var(--bg-inset);
+  --color-cyber-surface: var(--bg-surface);
+  --color-cyber-border: var(--border-strong);
+  --color-cyber-text: var(--text-primary);
+  --color-cyber-muted: var(--text-secondary);
+  --animate-fade-in: fadeIn 0.5s ease-out forwards;
+  --animate-slide-down: slideDown 0.3s ease-out forwards;
+  --animate-pulse-green: pulseGreen 2s ease-in-out infinite;
+}
+
+:root {
+  /* Backgrounds — matte and layered */
+  --bg-base: #0d0f0e;
+  --bg-surface: #141716;
+  --bg-elevated: #1b1f1d;
+  --bg-inset: #0a0c0b;
+
+  /* Borders */
+  --border: #232826;
+  --border-strong: #323936;
+
+  /* Text */
+  --text-primary: #e8ece9;
+  --text-secondary: #9aa39e;
+  --text-muted: #646c68;
+
+  /* Accent and semantic colours */
+  --accent: #3fb950;
+  --accent-hover: #2ea043;
+  --accent-subtle: #122117;
+  --accent-border: #23502f;
+  --success: #3fb950;
+  --warning: #d29922;
+  --danger: #f85149;
+  --info: #58a6ff;
+
+  /* Category and terminal colours */
+  --redteam-bg: #2a1416;
+  --redteam-text: #ff7b72;
+  --blueteam-bg: #0d1e2e;
+  --blueteam-text: #58a6ff;
+  --terminal-bg: #0a0c0b;
+  --terminal-text: #e8ece9;
+
+  /* Shared shape and elevation */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .30);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, .40);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, .50);
+  --shadow-xl: 0 24px 48px rgba(0, 0, 0, .60);
+  --radius: 8px;
+  --background: var(--bg-base);
+  --foreground: var(--text-primary);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Small-screen layout rules shared by the admin, exam, and data-heavy pages. */
+@media (max-width: 767px) {
+  html, body {
+    overflow-x: hidden;
+  }
+
+  .admin-shell > div > header {
+    padding-left: 4rem;
+    padding-right: 1rem;
+  }
+
+  .admin-shell > div > .p-6 {
+    padding: 1rem;
+  }
+
+  .admin-shell .grid.grid-cols-2,
+  .admin-shell .grid.grid-cols-3,
+  .admin-shell .grid.grid-cols-4,
+  .admin-shell .grid.grid-cols-5 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-shell .col-span-2,
+  .admin-shell .col-span-3,
+  .admin-shell .col-span-4 {
+    grid-column: span 1 / span 1;
+  }
+
+  .admin-shell table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-shell input,
+  .admin-shell select,
+  .admin-shell textarea {
+    max-width: 100%;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translate(-50%, -20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes pulseGreen {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}

@@ -1,0 +1,18 @@
+# Dependencies and generated build files
+frontend/node_modules/
+backend/vendor/
+backend/node_modules/
+frontend/.next/
+frontend/dist/
+backend/public/build/
+
+# Environment files and local tooling
+.env
+.env.*
+backend/.env
+frontend/.env
+.vscode/
+.idea/
+
+# Accidental shell artifact
+$null
